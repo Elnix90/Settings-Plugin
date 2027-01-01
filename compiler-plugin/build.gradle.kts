@@ -24,19 +24,22 @@ sourceSets {
 	}
 }
 
-val annotationsRuntimeClasspath = configurations.dependencyScope("annotationsRuntimeClasspath") {
-	isTransitive = false
+val annotationsRuntimeClasspath = configurations
+	.dependencyScope("annotationsRuntimeClasspath") {
+		isTransitive = false
 	}.get()
-configurations.resolvable("annotationsJvmRuntimeClasspath") {
-	extendsFrom(annotationsRuntimeClasspath)
+configurations
+	.resolvable("annotationsJvmRuntimeClasspath") {
+		extendsFrom(annotationsRuntimeClasspath)
 	}.get()
-configurations.resolvable("annotationsJsRuntimeClasspath") {
-	extendsFrom(annotationsRuntimeClasspath)
-	attributes {
-		attribute(Usage.USAGE_ATTRIBUTE, objects.named(KotlinUsages.KOTLIN_RUNTIME))
-		attribute(KotlinPlatformType.attribute, KotlinPlatformType.js)
-	}
-}.get()
+configurations
+	.resolvable("annotationsJsRuntimeClasspath") {
+		extendsFrom(annotationsRuntimeClasspath)
+		attributes {
+			attribute(Usage.USAGE_ATTRIBUTE, objects.named(KotlinUsages.KOTLIN_RUNTIME))
+			attribute(KotlinPlatformType.attribute, KotlinPlatformType.js)
+		}
+	}.get()
 
 dependencies {
 	compileOnly(libs.kotlin.compiler)
