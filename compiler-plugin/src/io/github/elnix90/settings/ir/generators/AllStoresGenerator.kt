@@ -34,7 +34,7 @@ import org.jetbrains.kotlin.name.Name
  * The FIR extension only declares the property:
  *
  * ```
- * override val ALL: List<SettingObject<*, *>>
+ * override val ALL: List<Setting<*>>
  * ```
  *
  * but does not provide its value. This transformer fills the backing field

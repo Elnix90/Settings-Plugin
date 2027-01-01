@@ -1,10 +1,9 @@
 package io.github.elnix90.core.util
 
-import android.content.Context
-import androidx.datastore.preferences.core.edit
+import io.github.elnix90.core.settings.Settings
 
-public suspend fun clearAllData(ctx: Context) {
-	ctx.dataStore.edit { preferences ->
-		preferences.clear()
+public suspend fun clearAllData() {
+	if (Settings.repository().clear()) {
+		Settings.refreshAllCachedValues()
 	}
 }

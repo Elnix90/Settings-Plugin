@@ -41,7 +41,7 @@ internal class SettingUsageEmitter(
 		staticConstructor: IrConstructorSymbol?,
 		entryConstructor: IrConstructorSymbol?,
 		usageType: IrType,
-		settingObjectClass: IrClassSymbol,
+		settingClass: IrClassSymbol,
 		parent: IrDeclarationParent
 	): IrExpression? =
 		when (this) {
@@ -50,7 +50,7 @@ internal class SettingUsageEmitter(
 					primaryConstructor = primaryConstructor,
 					staticConstructor = staticConstructor,
 					usageType = usageType,
-					settingObjectClass = settingObjectClass,
+					settingClass = settingClass,
 					parent = parent
 				)
 			}
@@ -59,7 +59,7 @@ internal class SettingUsageEmitter(
 				toSettingUsageExpression(
 					primaryConstructor = primaryConstructor,
 					usageType = usageType,
-					settingObjectClass = settingObjectClass,
+					settingClass = settingClass,
 					parent = parent
 				)
 			}
@@ -75,7 +75,7 @@ internal class SettingUsageEmitter(
 		primaryConstructor: IrConstructorSymbol,
 		staticConstructor: IrConstructorSymbol?,
 		usageType: IrType,
-		settingObjectClass: IrClassSymbol,
+		settingClass: IrClassSymbol,
 		parent: IrDeclarationParent
 	): IrExpression {
 		val settingExpression = storeGetterCall()
@@ -86,7 +86,7 @@ internal class SettingUsageEmitter(
 			return primaryConstructor.callWithProvider(
 				settingExpression,
 				usageType,
-				settingObjectClass,
+				settingClass,
 				parent,
 				screenFqName,
 				storeFqName,
@@ -106,13 +106,13 @@ internal class SettingUsageEmitter(
 	private fun CollectedUsage.Dynamic.toSettingUsageExpression(
 		primaryConstructor: IrConstructorSymbol,
 		usageType: IrType,
-		settingObjectClass: IrClassSymbol,
+		settingClass: IrClassSymbol,
 		parent: IrDeclarationParent
 	): IrExpression =
 		primaryConstructor.callWithProvider(
 			argument,
 			usageType,
-			settingObjectClass,
+			settingClass,
 			parent,
 			screenFqName,
 			storeFqName = "",
@@ -181,7 +181,7 @@ internal class SettingUsageEmitter(
 	private fun IrConstructorSymbol.callWithProvider(
 		argument: IrExpression,
 		usageType: IrType,
-		settingObjectClass: IrClassSymbol,
+		settingClass: IrClassSymbol,
 		parent: IrDeclarationParent,
 		screenFqName: String,
 		storeFqName: String,
@@ -195,22 +195,22 @@ internal class SettingUsageEmitter(
 			typeArgumentsCount = 0,
 			constructorTypeArgumentsCount = 0
 		).apply {
-			arguments[0] = argument.createProviderLambda(settingObjectClass, parent)
+			arguments[0] = argument.createProviderLambda(settingClass, parent)
 			arguments[1] = ctx.stringConstant(screenFqName)
 			arguments[2] = ctx.stringConstant(storeFqName)
 			arguments[3] = ctx.routeExpression(routeClass)
 		}
 
-	/** Wraps the expression in `{ expression }: SettingObject<*, *>`. */
+	/** Wraps the expression in `{ expression }: Setting<*>`. */
 	private fun IrExpression.createProviderLambda(
-		settingObjectClass: IrClassSymbol,
+		settingClass: IrClassSymbol,
 		parent: IrDeclarationParent
 	): IrExpression {
-		val settingObjectType =
+		val settingType =
 			IrSimpleTypeImpl(
-				classifier = settingObjectClass,
+				classifier = settingClass,
 				hasQuestionMark = false,
-				arguments = listOf(IrStarProjectionImpl, IrStarProjectionImpl),
+				arguments = listOf(IrStarProjectionImpl),
 				annotations = emptyList()
 			)
 
@@ -218,7 +218,7 @@ internal class SettingUsageEmitter(
 			IrSimpleTypeImpl(
 				classifier = ctx.irBuiltIns.functionN(0).symbol,
 				hasQuestionMark = false,
-				arguments = listOf(makeTypeProjection(settingObjectType, Variance.INVARIANT)),
+				arguments = listOf(makeTypeProjection(settingType, Variance.INVARIANT)),
 				annotations = emptyList()
 			)
 
@@ -231,7 +231,7 @@ internal class SettingUsageEmitter(
 				visibility = DescriptorVisibilities.LOCAL,
 				isInline = false,
 				isExpect = false,
-				returnType = settingObjectType,
+				returnType = settingType,
 				modality = Modality.FINAL,
 				symbol = IrSimpleFunctionSymbolImpl(),
 				isTailrec = false,

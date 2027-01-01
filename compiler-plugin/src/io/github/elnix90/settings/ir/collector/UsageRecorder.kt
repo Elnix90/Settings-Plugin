@@ -22,7 +22,7 @@ import org.jetbrains.kotlin.name.Name
 
 /**
  * Extracts a recorded usage from one call site:
- * - `@SettingCall`: the `SettingObject` argument, classified static/dynamic;
+ * - `@SettingCall`: the `Setting` argument, classified static/dynamic;
  * - `@SettingEntry`: the `title`/`description`/`icon` metadata, resolved
  *   through a wrapper chain down to the concrete call site.
  */
@@ -43,7 +43,7 @@ internal class UsageRecorder(
 			callee
 				.owner
 				.parameters
-				.indexOfFirst { it.isSettingObjectParameter() }
+				.indexOfFirst { it.isSettingParameter() }
 				.takeIf { it >= 0 }
 				?: callee.owner.parameters.indexOfFirst { it.name.asString() == "setting" }
 

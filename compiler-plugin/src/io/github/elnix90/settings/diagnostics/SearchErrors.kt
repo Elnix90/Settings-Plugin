@@ -31,7 +31,7 @@ import org.jetbrains.kotlin.psi.KtDeclaration
 internal object SearchErrors : KtDiagnosticsContainer() {
 	/**
 	 * Reported when a function annotated with `@SettingCall` declares no
-	 * parameter whose type is `SettingObject<*, *>`: such a call site has no
+	 * parameter whose type is `Setting<*>`: such a call site has no
 	 * discoverable setting argument, so the usage could never be recorded into
 	 * the generated `@AllSettingUsages` list.
 	 */
@@ -105,7 +105,7 @@ internal object SearchErrors : KtDiagnosticsContainer() {
 	/**
 	 * Reported when a function is annotated with both `@SettingCall` and
 	 * `@SettingEntry`: the two describe mutually exclusive kinds of search
-	 * entry (`SettingObject`-based vs manually described), so combining them
+	 * entry (`Setting`-based vs manually described), so combining them
 	 * makes the recorded usage ambiguous.
 	 */
 	val SETTING_ENTRY_MIXED_ANNOTATIONS: KtDiagnosticFactory0 = KtDiagnosticFactory0(

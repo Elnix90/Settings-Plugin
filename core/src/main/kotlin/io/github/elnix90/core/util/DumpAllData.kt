@@ -1,8 +1,5 @@
 package io.github.elnix90.core.util
 
-import android.content.Context
-import kotlinx.coroutines.flow.first
+import io.github.elnix90.core.settings.Settings
 
-public suspend fun dumpALlData(ctx: Context): String = ctx.dataStore.data
-	.first()
-	.toString()
+public suspend fun dumpALlData(): String = Settings.repository().rawSnapshot().toString()

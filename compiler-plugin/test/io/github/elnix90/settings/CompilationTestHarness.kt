@@ -181,16 +181,16 @@ internal object CompilationTestHarness {
 
 	/**
 	 * Stand-ins for the `core` module classes the compiler plugin resolves by class id.
-	 * They mirror the shapes the plugin depends on: `SettingObject.key`, the
+	 * They mirror the shapes the plugin depends on: `Setting.key`, the
 	 * `SettingsStore`/`MapSettingsStore` hierarchy, and a `boolean(...)` builder
 	 * exposing the `key` parameter that key generation rewrites.
 	 */
 	private fun stubSources(): List<Pair<String, String>> = listOf(
-		"stubs/SettingObjectStub.kt" to
+		"stubs/SettingStub.kt" to
 			"""
-			package io.github.elnix90.core.objects
+			package io.github.elnix90.core.settings
 
-			abstract class SettingObject<TYPED, ENCODED> {
+			abstract class Setting<T> {
 				abstract val key: String
 			}
 			""".trimIndent(),
@@ -198,24 +198,24 @@ internal object CompilationTestHarness {
 			"""
 			package io.github.elnix90.core.stores
 
-			import io.github.elnix90.core.objects.SettingObject
+			import io.github.elnix90.core.settings.Setting
 
 			abstract class SettingsStore<TYPE, BACKUP> {
-				open val ALL: Set<SettingObject<*, *>> = emptySet()
+				open val ALL: Set<Setting<*>> = emptySet()
 			}
 
 			abstract class MapSettingsStore : SettingsStore<Map<String, Any?>, Any?>() {
-				fun boolean(default: Boolean = false, key: String = ""): SettingObject<Boolean, Boolean> =
-					KeyedSettingObject(key)
+				fun boolean(default: Boolean = false, key: String = ""): Setting<Boolean> =
+					KeyedSetting(key)
 			}
 
-			class KeyedSettingObject(override val key: String) : SettingObject<Boolean, Boolean>()
+			class KeyedSetting(override val key: String) : Setting<Boolean>()
 			""".trimIndent(),
 		"stubs/SettingUsageStub.kt" to
 			"""
 			package io.github.elnix90.runtime.search
 
-			import io.github.elnix90.core.objects.SettingObject
+			import io.github.elnix90.core.settings.Setting
 
 			sealed class SettingUsage {
 				abstract val screenFqName: String
@@ -223,19 +223,19 @@ internal object CompilationTestHarness {
 				abstract val screenRoute: Any?
 
 				class Object(
-					val settingProvider: () -> SettingObject<*, *>,
+					val settingProvider: () -> Setting<*>,
 					override val screenFqName: String,
 					val storeFqName: String,
 					override val screenRoute: Any?
 				) : SettingUsage() {
 					constructor(
-						setting: SettingObject<*, *>,
+						setting: Setting<*>,
 						screenFqName: String,
 						storeFqName: String,
 						screenRoute: Any?
 					) : this({ setting }, screenFqName, storeFqName, screenRoute)
 
-					val setting: SettingObject<*, *> get() = settingProvider()
+					val setting: Setting<*> get() = settingProvider()
 				}
 
 				class Entry(

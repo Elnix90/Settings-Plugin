@@ -1,6 +1,6 @@
 package io.github.elnix90.settings.fir
 
-import io.github.elnix90.settings.util.ClassIds.settingObjectClassId
+import io.github.elnix90.settings.util.ClassIds.settingClassId
 import io.github.elnix90.settings.util.ClassIds.settingsStoreAnnotationClassId
 import io.github.elnix90.settings.util.isMapSettingsStore
 import io.github.elnix90.settings.util.isSettingsStore
@@ -41,7 +41,7 @@ import org.jetbrains.kotlin.name.Name
  * the extension generates a declaration equivalent to:
  *
  * ```
- * override val ALL: List<SettingObject<*, *>>
+ * override val ALL: List<Setting<*>>
  * ```
  *
  * without requiring the user to write the property manually.
@@ -55,7 +55,7 @@ import org.jetbrains.kotlin.name.Name
  *
  * 2. [generateProperties] verifies that the current class is annotated with
  *    `@SettingsStore`, resolves the required generic type
- *    `List<SettingObject<*, *>>`, and generates the synthetic property.
+ *    `List<Setting<*>>`, and generates the synthetic property.
  *
  * This extension intentionally does not provide an initializer. FIR is only
  * responsible for declaring the property and its type. The actual value:
@@ -107,17 +107,14 @@ internal class SettingsStoreFirExtension(
 			return emptyList()
 		}
 
-		val settingObjectSymbol =
+		val settingSymbol =
 			session.symbolProvider
-				.getClassLikeSymbolByClassId(settingObjectClassId)
-				?: error("SettingObject not found")
+				.getClassLikeSymbolByClassId(settingClassId)
+				?: error("Setting not found")
 
-		val settingObjectType: ConeKotlinType =
-			settingObjectSymbol.toLookupTag().constructClassType(
-				arrayOf(
-					ConeStarProjection,
-					ConeStarProjection
-				),
+		val settingType: ConeKotlinType =
+			settingSymbol.toLookupTag().constructClassType(
+				arrayOf(ConeStarProjection),
 				false
 			)
 
@@ -127,7 +124,7 @@ internal class SettingsStoreFirExtension(
 					.let(ClassId::topLevel)
 			) ?: error("Set not found")
 
-		val setType: ConeClassLikeType = setSymbol.toLookupTag().constructClassType(arrayOf(settingObjectType))
+		val setType: ConeClassLikeType = setSymbol.toLookupTag().constructClassType(arrayOf(settingType))
 
 		val allProperty: FirProperty = createMemberProperty(
 			owner = owner,

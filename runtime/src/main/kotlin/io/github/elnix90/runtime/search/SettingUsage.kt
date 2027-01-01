@@ -1,6 +1,6 @@
 package io.github.elnix90.runtime.search
 
-import io.github.elnix90.core.objects.SettingObject
+import io.github.elnix90.core.settings.Setting
 
 /**
  * A single settings search entry discovered by the compiler plugin.
@@ -9,7 +9,7 @@ import io.github.elnix90.core.objects.SettingObject
  * app developers never construct them by hand. Two kinds exist:
  *
  * - [Object] - a call site of a `@SettingCall` wrapper, backed by a
- *   [SettingObject];
+ *   [Setting];
  * - [Entry] - a call site of a `@SettingEntry` function, described manually
  *   through string and icon resource ids (e.g. a "Set wallpaper" action).
  *
@@ -41,13 +41,13 @@ public sealed class SettingUsage {
 	 * when statically known (empty for dynamic usages).
 	 */
 	public class Object(
-		public val settingProvider: () -> SettingObject<*, *>,
+		public val settingProvider: () -> Setting<*>,
 		override val screenFqName: String,
 		public val storeFqName: String,
 		override val screenRoute: Any?
 	) : SettingUsage() {
 		public constructor(
-			setting: SettingObject<*, *>,
+			setting: Setting<*>,
 			screenFqName: String,
 			storeFqName: String,
 			screenRoute: Any?
@@ -64,13 +64,13 @@ public sealed class SettingUsage {
 		 * Convenience accessor equivalent to `settingProvider()`; prefer the
 		 * provider directly when the setting may be recomputed between searches.
 		 */
-		public val setting: SettingObject<*, *>
+		public val setting: Setting<*>
 			get() = settingProvider()
 	}
 
 	/**
 	 * A usage produced at a `@SettingEntry` call site: an action or other entry
-	 * that is not backed by a [SettingObject] but should still be searchable.
+	 * that is not backed by a [Setting] but should still be searchable.
 	 *
 	 * The ids are snapshotted by the compiler plugin from the wrapper's
 	 * metadata parameters (`title: Int`, optional `description`/`icon`) at each

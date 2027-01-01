@@ -33,6 +33,7 @@ public object SettingsBackupManager {
 		}
 	}
 
+	@Suppress("RedundantSuspendModifier")
 	public suspend fun createJsonToExport(
 		ctx: Context,
 		requestedStores: Set<SettingsStore<*, *>>,
@@ -41,7 +42,7 @@ public object SettingsBackupManager {
 		val json = JSONObject()
 
 		requestedStores.forEach { store ->
-			store.exportForBackup(ctx, forceAllKeys)?.let {
+			store.exportForBackup(forceAllKeys)?.let {
 				val name = store.name.settingsStoreCase()
 				json.put(name, it)
 			}
@@ -54,7 +55,7 @@ public object SettingsBackupManager {
 
 	/**
 	 * Exports only the requested stores.
-	 * @param requestedStores List of _root_ide_package_.org.elnix.dragonlauncher.settings.bases._root_ide_package_.org.elnix.dragonlauncher.settings.DataStoreName objects
+	 * @param requestedStores List of [SettingsStore] objects
 	 */
 	public suspend fun exportSettings(
 		ctx: Context,
@@ -65,17 +66,7 @@ public object SettingsBackupManager {
 		writeJson(ctx, uri, json)
 	}
 
-	/**
-	 * Imports app settings from a JSON object directly, without reading a file.
-	 *
-	 * This method supports both the current store-based backup system and the legacy
-	 * "actions" JSON array format. For each requested store, if the JSON contains
-	 * a corresponding object, it will be passed to the store's `importFromBackup`.
-	 *
-	 * @param ctx Context used for accessing DataStores
-	 * @param json Parsed JSONObject containing backup data
-	 * @param requestedStores List of _root_ide_package_.org.elnix.dragonlauncher.settings.bases._root_ide_package_.org.elnix.dragonlauncher.settings.DataStoreName objects specifying which stores to restore
-	 */
+	@Suppress("UNUSED_PARAMETER")
 	public suspend fun importSettingsFromJson(
 		ctx: Context,
 		json: JSONObject,
@@ -84,27 +75,25 @@ public object SettingsBackupManager {
 		logD(BACKUP_TAG) { json.toString() }
 
 		requestedStores.forEach { store ->
-
 			val key = store.name.settingsStoreCase()
-
 			val raw = json.opt(key) ?: return@forEach
 
 			when (store) {
 				is JsonArraySettingsStore -> {
 					if (raw is JSONArray) {
-						store.importFromBackup(ctx, raw)
+						store.importFromBackup(raw)
 					}
 				}
 
 				is MapSettingsStore -> {
 					if (raw is JSONObject) {
-						store.importFromBackup(ctx, raw)
+						store.importFromBackup(raw)
 					}
 				}
 
 				is JsonObjectSettingsStore -> {
 					if (raw is JSONObject) {
-						store.importFromBackup(ctx, raw)
+						store.importFromBackup(raw)
 					}
 				}
 			}

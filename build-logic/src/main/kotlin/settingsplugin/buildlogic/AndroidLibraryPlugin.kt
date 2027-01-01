@@ -15,7 +15,10 @@ class AndroidLibraryPlugin : Plugin<Project> {
 
 			extensions.configure(LibraryExtension::class.java) {
 				compileSdk {
-					version = release(COMPILE_SDK)
+					version =
+						release(COMPILE_SDK) {
+							minorApiLevel = COMPILE_SDK_MINOR
+						}
 				}
 
 				defaultConfig {

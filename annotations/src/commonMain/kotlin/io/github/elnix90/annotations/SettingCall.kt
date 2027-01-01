@@ -10,7 +10,7 @@ package io.github.elnix90.annotations
  * ```kotlin
  * @Composable
  * @SettingCall
- * public fun DragonGroupScope.Setting(setting: BooleanSettingObject, ...) { ... }
+ * public fun DragonGroupScope.Setting(setting: Setting<Boolean>, ...) { ... }
  * ```
  *
  * App developers annotate **nothing**: every call site of an annotated wrapper
@@ -18,7 +18,7 @@ package io.github.elnix90.annotations
  * [AllSettingUsages], which powers boilerplate-free settings search.
  *
  * The function must declare at least one parameter whose type is a
- * [io.github.elnix90.core.objects.SettingObject] (enforced by the compiler
+ * [io.github.elnix90.core.settings.Setting] (enforced by the compiler
  * plugin with the `SETTING_CALL_NO_SETTING_PARAMETER` diagnostic), because that
  * is the argument recorded as the usage. Functions that render settings should
  * be `@Composable` (`SETTING_CALL_NOT_COMPOSABLE` warning otherwise) so their
@@ -37,7 +37,7 @@ package io.github.elnix90.annotations
  * The annotation is retained in the compiled class files so it can be
  * processed by the compiler plugin during IR generation.
  *
- * For actions that are not backed by a `SettingObject` (e.g. a "Set wallpaper"
+ * For actions that are not backed by a `Setting` (e.g. a "Set wallpaper"
  * button), use [SettingEntry] instead; to make the settings of a screen
  * directly navigable from search results, annotate the screen with
  * [SettingScreen].

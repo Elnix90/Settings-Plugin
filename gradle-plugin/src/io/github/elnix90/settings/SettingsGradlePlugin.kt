@@ -31,9 +31,8 @@ class SettingsGradlePlugin : KotlinCompilerPluginSupportPlugin {
 	): Provider<List<SubpluginOption>> {
 		val project = kotlinCompilation.target.project
 
-		kotlinCompilation.dependencies { implementation(ANNOTATIONS_LIBRARY_COORDINATES) }
-		if (kotlinCompilation.implementationConfigurationName == "metadataCompilationImplementation") {
-			project.dependencies.add("commonMainImplementation", ANNOTATIONS_LIBRARY_COORDINATES)
+		kotlinCompilation.defaultSourceSet.dependencies {
+			implementation(ANNOTATIONS_LIBRARY_COORDINATES)
 		}
 
 		return project.provider {

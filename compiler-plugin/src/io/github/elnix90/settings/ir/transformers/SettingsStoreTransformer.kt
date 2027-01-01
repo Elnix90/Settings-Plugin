@@ -1,6 +1,6 @@
 package io.github.elnix90.settings.ir.transformers
 
-import io.github.elnix90.settings.util.ClassIds.settingObjectClassId
+import io.github.elnix90.settings.util.ClassIds.settingClassId
 import io.github.elnix90.settings.util.hasSettingKeyAnnotation
 import io.github.elnix90.settings.util.hasSettingsStoreAnnotation
 import io.github.elnix90.settings.util.isMapSettingsStore
@@ -31,7 +31,7 @@ import org.jetbrains.kotlin.name.Name
  * The FIR extension only declares the property:
  *
  * ```
- * override val ALL: List<SettingObject<*, *>>
+ * override val ALL: List<Setting<*>>
  * ```
  *
  * but does not provide its value. This transformer fills the backing field
@@ -103,7 +103,8 @@ internal class SettingsStoreTransformer(
 		if (settingKeyProperties.isEmpty()) return
 
 		val setOfSymbol = ctx
-			.referenceFunctions(
+			.finderForBuiltins()
+			.findFunctions(
 				CallableId(FqName("kotlin.collections"), Name.identifier("setOf"))
 			).firstOrNull {
 				val param = it.owner.parameters
@@ -141,17 +142,14 @@ internal class SettingsStoreTransformer(
 			superQualifierSymbol = null
 		)
 
-		val settingsObjectClass =
-			ctx.referenceClass(settingObjectClassId)
-				?: error("SettingObject not found")
+		val settingClass =
+			ctx.finderForBuiltins().findClass(settingClassId)
+				?: error("Setting not found")
 
-		val settingObjectType = IrSimpleTypeImpl(
-			classifier = settingsObjectClass,
+		val settingType = IrSimpleTypeImpl(
+			classifier = settingClass,
 			hasQuestionMark = false,
-			arguments = listOf(
-				IrStarProjectionImpl,
-				IrStarProjectionImpl
-			),
+			arguments = listOf(IrStarProjectionImpl),
 			annotations = emptyList()
 		)
 
@@ -161,11 +159,11 @@ internal class SettingsStoreTransformer(
 			startOffset = storeClass.startOffset,
 			endOffset = storeClass.endOffset,
 			type = varargParameter.type,
-			varargElementType = settingObjectType,
+			varargElementType = settingType,
 			elements = args.toList()
 		)
 
-		call.typeArguments[0] = settingObjectType
+		call.typeArguments[0] = settingType
 		call.arguments[0] = vararg
 
 		allProperty.backingField?.initializer = ctx.irFactory.createExpressionBody(call)

@@ -39,10 +39,10 @@ internal class SettingsSearchLintTest {
 					package test
 
 					import io.github.elnix90.annotations.SettingCall
-					import io.github.elnix90.core.objects.SettingObject
+					import io.github.elnix90.core.settings.Setting
 
 					@SettingCall
-					fun Wrapper(setting: SettingObject<*, *>) = setting
+					fun Wrapper(setting: Setting<*>) = setting
 					""".trimIndent()
 			).use { result ->
 				result.assertSucceeded()
@@ -61,11 +61,11 @@ internal class SettingsSearchLintTest {
 
 					import io.github.elnix90.annotations.SettingCall
 					import io.github.elnix90.annotations.SettingEntry
-					import io.github.elnix90.core.objects.SettingObject
+					import io.github.elnix90.core.settings.Setting
 
 					@SettingEntry
 					@SettingCall
-					fun Wrapper(setting: SettingObject<*, *>, title: Int) = setting
+					fun Wrapper(setting: Setting<*>, title: Int) = setting
 					""".trimIndent()
 			).use { result ->
 				result.assertErrorCount(1)
@@ -260,7 +260,7 @@ internal class SettingsSearchLintTest {
 
 	private companion object {
 		private const val NO_SETTING_PARAMETER_MESSAGE =
-			"'@SettingCall' function must declare a parameter whose type is 'SettingObject'"
+			"'@SettingCall' function must declare a parameter whose type is 'Setting'"
 
 		private const val NOT_COMPOSABLE_MESSAGE =
 			"'@SettingCall' should be applied to a '@Composable' function"

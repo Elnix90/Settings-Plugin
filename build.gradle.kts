@@ -10,7 +10,7 @@ plugins {
 
 allprojects {
 	group = "io.github.elnix90.settings"
-	version = "1.4.2"
+	version = "2.0.0"
 }
 
 subprojects {

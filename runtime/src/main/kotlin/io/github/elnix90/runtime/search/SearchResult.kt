@@ -1,13 +1,13 @@
 package io.github.elnix90.runtime.search
 
-import io.github.elnix90.core.objects.SettingObject
+import io.github.elnix90.core.settings.Setting
 
 /**
  * A single settings search result produced by [SettingsSearchIndex.search].
  *
  * Two kinds exist, mirroring [SettingUsage]:
  *
- * - [Object], a matched [SettingObject]-based setting;
+ * - [Object], a matched [Setting]-based setting;
  * - [Entry], a manually described entry (a `@SettingEntry` action).
  *
  * Both kinds share the same searchable surface ([title], [description], [icon])
@@ -42,12 +42,12 @@ public sealed class SearchResult {
 	public abstract val score: Float
 
 	/**
-	 * A search result backed by a [SettingObject].
+	 * A search result backed by a [Setting].
 	 *
 	 * @property setting The matched setting.
 	 */
 	public data class Object(
-		public val setting: SettingObject<*, *>,
+		public val setting: Setting<*>,
 		override val title: String,
 		override val description: String?,
 		override val icon: Int?,
@@ -59,7 +59,7 @@ public sealed class SearchResult {
 
 	/**
 	 * A search result for a manually described entry: an action that is not
-	 * backed by a [SettingObject] (e.g. a special button), indexed from
+	 * backed by a [Setting] (e.g. a special button), indexed from
 	 * its `@SettingEntry` call site.
 	 */
 	public data class Entry(
