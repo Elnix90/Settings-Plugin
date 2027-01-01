@@ -7,24 +7,21 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import io.github.elnix90.annotations.SettingCall
-import io.github.elnix90.core.objects.IntSettingObject
+import io.github.elnix90.core.settings.IntSettingType
+import io.github.elnix90.core.settings.Setting
 import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.ui.dragon.components.DragonGroupScope
 import io.github.elnix90.shared.ui.dragon.components.SliderWithLabel
 import kotlinx.coroutines.launch
 
-@SettingCall
 @Composable
-public fun DragonGroupScope.Setting(
-	setting: IntSettingObject,
+internal fun DragonGroupScope.IntSettingRow(
+	setting: Setting<Int>,
 	enabled: Boolean = true,
-	customDesc: ((Int) -> String)? = null,
+	customDesc: (@Composable (Int) -> String?)? = null,
 	onChange: ((Int) -> Unit)? = null
 ) {
-	val ctx = LocalContext.current
 	val scope = rememberCoroutineScope()
 
 	val state by setting.asState()
@@ -37,12 +34,12 @@ public fun DragonGroupScope.Setting(
 		label = stringResource(setting.title!!),
 		description = customDesc?.invoke(state) ?: stringResource(setting.description!!),
 		value = tempState,
-		valueRange = setting.allowedRange,
+		valueRange = (setting.type as IntSettingType).allowedRange,
 		enabled = enabled,
 		resetEnabled = tempState != setting.default,
-		onReset = { scope.launch { setting.reset(ctx) } },
+		onReset = { scope.launch { setting.reset() } },
 		onDragStateChange = {
-			scope.launch { setting.set(ctx, tempState) }
+			scope.launch { setting.set(tempState) }
 		}
 	) {
 		tempState = it

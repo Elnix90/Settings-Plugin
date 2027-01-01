@@ -24,7 +24,7 @@ internal object ClassIds {
 	internal val allSettingUsagesAnnotationClassId = AllSettingUsages::class.java.classId
 
 	internal val mapSettingsStoreClassId = ClassId.topLevel(FqName("io.github.elnix90.core.stores.MapSettingsStore"))
-	internal val settingObjectClassId = ClassId.topLevel(FqName("io.github.elnix90.core.objects.SettingObject"))
+	internal val settingClassId = ClassId.topLevel(FqName("io.github.elnix90.core.settings.Setting"))
 	internal val settingsStoreClassId = ClassId.topLevel(FqName("io.github.elnix90.core.stores.SettingsStore"))
 
 	internal val settingUsageClassId = ClassId.topLevel(FqName("io.github.elnix90.runtime.search.SettingUsage"))

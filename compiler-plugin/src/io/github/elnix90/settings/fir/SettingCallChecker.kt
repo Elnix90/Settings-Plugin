@@ -3,7 +3,7 @@ package io.github.elnix90.settings.fir
 import io.github.elnix90.settings.diagnostics.SearchErrors
 import io.github.elnix90.settings.util.ClassIds.composableAnnotationClassId
 import io.github.elnix90.settings.util.ClassIds.settingCallAnnotationClassId
-import io.github.elnix90.settings.util.ClassIds.settingObjectClassId
+import io.github.elnix90.settings.util.ClassIds.settingClassId
 import org.jetbrains.kotlin.diagnostics.DiagnosticReporter
 import org.jetbrains.kotlin.diagnostics.reportOn
 import org.jetbrains.kotlin.fir.analysis.checkers.MppCheckerKind
@@ -23,7 +23,7 @@ import org.jetbrains.kotlin.fir.types.coneType
  * rules keep that discovery meaningful:
  *
  * 1. **Setting parameter** (ERROR) - the function must declare at least one
- *    parameter whose type is `SettingObject<*, *>`: that argument is what gets
+ *    parameter whose type is `Setting<*>`: that argument is what gets
  *    recorded as the usage. Without it, every call site would be silently
  *    dropped from the index.
  *
@@ -53,7 +53,7 @@ internal class SettingCallChecker : FirFunctionChecker(MppCheckerKind.Common) {
 
 		val hasSettingParameter =
 			declaration.valueParameters.any { parameter ->
-				(parameter.returnTypeRef.coneType as? ConeClassLikeType)?.classId == settingObjectClassId
+				(parameter.returnTypeRef.coneType as? ConeClassLikeType)?.classId == settingClassId
 			}
 
 		if (!hasSettingParameter) {

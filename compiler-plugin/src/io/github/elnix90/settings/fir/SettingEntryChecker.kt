@@ -22,7 +22,7 @@ import org.jetbrains.kotlin.name.FqName
  *
  * `@SettingEntry` marks a composable whose call sites are indexed into the
  * settings search as manually described entries (`SettingUsage.Entry`) -
- * actions like a "Set wallpaper" button that have no `SettingObject`. The
+ * actions like a "Set wallpaper" button that have no `Setting`. The
  * annotation itself is argumentless: metadata is read from the wrapper's
  * parameters, because annotation arguments must be compile-time constants
  * while library-module `R` fields are not. Three rules keep that contract

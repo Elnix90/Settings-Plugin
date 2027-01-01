@@ -11,14 +11,14 @@ import org.jetbrains.kotlin.ir.util.hasAnnotation
 internal fun IrPluginContext.hasAllStoresAnnotation(
 	declaration: IrProperty
 ): Boolean =
-	declaration.hasAnnotation(referenceClass(allStoresAnnotationClassId) ?: return false)
+	declaration.hasAnnotation(finderForBuiltins().findClass(allStoresAnnotationClassId) ?: return false)
 
 internal fun IrPluginContext.hasSettingKeyAnnotation(
 	declaration: IrProperty
 ): Boolean =
-	declaration.hasAnnotation(referenceClass(settingKeyAnnotationClassId) ?: return false)
+	declaration.hasAnnotation(finderForBuiltins().findClass(settingKeyAnnotationClassId) ?: return false)
 
 internal fun IrPluginContext.hasSettingsStoreAnnotation(
 	declaration: IrClass
 ): Boolean =
-	declaration.hasAnnotation(referenceClass(settingsStoreAnnotationClassId) ?: return false)
+	declaration.hasAnnotation(finderForBuiltins().findClass(settingsStoreAnnotationClassId) ?: return false)

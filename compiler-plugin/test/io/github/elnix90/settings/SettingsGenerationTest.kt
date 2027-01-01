@@ -22,7 +22,7 @@ internal class SettingsGenerationTest {
 
 					import io.github.elnix90.annotations.SettingKey
 					import io.github.elnix90.annotations.SettingsStore
-					import io.github.elnix90.core.objects.SettingObject
+					import io.github.elnix90.core.settings.Setting
 					import io.github.elnix90.core.stores.MapSettingsStore
 
 					@SettingsStore
@@ -36,7 +36,7 @@ internal class SettingsGenerationTest {
 						@SettingKey
 						val wrapped = wrappedBoolean()
 
-						fun wrappedBoolean(key: String = ""): SettingObject<Boolean, Boolean> = boolean(key = key)
+						fun wrappedBoolean(key: String = ""): Setting<Boolean> = boolean(key = key)
 					}
 					""".trimIndent()
 			).use { result ->

@@ -26,7 +26,7 @@ internal class SettingsSearchGenerationTest {
 					import io.github.elnix90.annotations.SettingKey
 					import io.github.elnix90.annotations.SettingScreen
 					import io.github.elnix90.annotations.SettingsStore
-					import io.github.elnix90.core.objects.SettingObject
+					import io.github.elnix90.core.settings.Setting
 					import io.github.elnix90.core.stores.MapSettingsStore
 
 					@SettingsStore
@@ -41,7 +41,7 @@ internal class SettingsSearchGenerationTest {
 					object ScreenARoute
 
 					@SettingCall
-					fun Wrapper(setting: SettingObject<*, *>) {
+					fun Wrapper(setting: Setting<*>) {
 						setting.key
 					}
 
@@ -211,7 +211,7 @@ internal class SettingsSearchGenerationTest {
 					import io.github.elnix90.annotations.SettingKey
 					import io.github.elnix90.annotations.SettingScreen
 					import io.github.elnix90.annotations.SettingsStore
-					import io.github.elnix90.core.objects.SettingObject
+					import io.github.elnix90.core.settings.Setting
 					import io.github.elnix90.core.stores.MapSettingsStore
 
 					@SettingsStore
@@ -227,7 +227,7 @@ internal class SettingsSearchGenerationTest {
 					object VisibleRoute
 
 					@SettingCall
-					fun Wrapper(setting: SettingObject<*, *>) {
+					fun Wrapper(setting: Setting<*>) {
 						setting.key
 					}
 
@@ -290,7 +290,7 @@ internal class SettingsSearchGenerationTest {
 					import io.github.elnix90.annotations.SettingKey
 					import io.github.elnix90.annotations.SettingScreen
 					import io.github.elnix90.annotations.SettingsStore
-					import io.github.elnix90.core.objects.SettingObject
+					import io.github.elnix90.core.settings.Setting
 					import io.github.elnix90.core.stores.MapSettingsStore
 
 					@SettingsStore
@@ -302,7 +302,7 @@ internal class SettingsSearchGenerationTest {
 					object DeepRoute
 
 					@SettingCall
-					fun Wrapper(setting: SettingObject<*, *>) {
+					fun Wrapper(setting: Setting<*>) {
 						setting.key
 					}
 

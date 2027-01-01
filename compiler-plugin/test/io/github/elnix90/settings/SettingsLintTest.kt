@@ -136,8 +136,8 @@ internal class SettingsLintTest {
 
 					import io.github.elnix90.annotations.SettingKey
 					import io.github.elnix90.annotations.SettingsStore
-					import io.github.elnix90.core.objects.SettingObject
-					import io.github.elnix90.core.stores.KeyedSettingObject
+					import io.github.elnix90.core.settings.Setting
+					import io.github.elnix90.core.stores.KeyedSetting
 					import io.github.elnix90.core.stores.MapSettingsStore
 
 					@SettingsStore
@@ -146,7 +146,7 @@ internal class SettingsLintTest {
 						val broken = notASettingBuilder()
 					}
 
-					fun notASettingBuilder(): SettingObject<Boolean, Boolean> = KeyedSettingObject("")
+					fun notASettingBuilder(): Setting<Boolean> = KeyedSetting("")
 					""".trimIndent()
 			).use { result ->
 				result.assertErrorCount(1)
@@ -164,13 +164,13 @@ internal class SettingsLintTest {
 
 					import io.github.elnix90.annotations.SettingKey
 					import io.github.elnix90.annotations.SettingsStore
-					import io.github.elnix90.core.objects.SettingObject
+					import io.github.elnix90.core.settings.Setting
 					import io.github.elnix90.core.stores.MapSettingsStore
 
 					@SettingsStore
 					abstract class AbstractStore : MapSettingsStore() {
 						@SettingKey
-						abstract val setting: SettingObject<Boolean, Boolean>
+						abstract val setting: Setting<Boolean>
 					}
 					""".trimIndent()
 			).use { result ->
@@ -232,7 +232,7 @@ internal class SettingsLintTest {
 
 					import io.github.elnix90.annotations.SettingKey
 					import io.github.elnix90.annotations.SettingsStore
-					import io.github.elnix90.core.objects.SettingObject
+					import io.github.elnix90.core.settings.Setting
 					import io.github.elnix90.core.stores.MapSettingsStore
 
 					@SettingsStore
@@ -246,7 +246,7 @@ internal class SettingsLintTest {
 						@SettingKey
 						val wrapped = wrappedBoolean()
 
-						fun wrappedBoolean(key: String = ""): SettingObject<Boolean, Boolean> = boolean(key = key)
+						fun wrappedBoolean(key: String = ""): Setting<Boolean> = boolean(key = key)
 					}
 					""".trimIndent()
 			).use { result ->

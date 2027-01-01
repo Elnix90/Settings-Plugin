@@ -16,7 +16,7 @@ internal object SearchErrorsDefaultMessages : BaseDiagnosticRendererFactory() {
 	override val MAP: KtDiagnosticFactoryToRendererMap by KtDiagnosticFactoryToRendererMap("SETTINGS_SEARCH_PLUGIN") { map ->
 		map.put(
 			SearchErrors.SETTING_CALL_NO_SETTING_PARAMETER,
-			"'@SettingCall' function must declare a parameter whose type is 'SettingObject' so its call sites can be recorded as settings usages"
+			"'@SettingCall' function must declare a parameter whose type is 'Setting' so its call sites can be recorded as settings usages"
 		)
 
 		map.put(
@@ -41,7 +41,7 @@ internal object SearchErrorsDefaultMessages : BaseDiagnosticRendererFactory() {
 
 		map.put(
 			SearchErrors.SETTING_ENTRY_MIXED_ANNOTATIONS,
-			"'@SettingEntry' cannot be combined with '@SettingCall': use '@SettingCall' for SettingObject-backed settings and '@SettingEntry' for manually described actions"
+			"'@SettingEntry' cannot be combined with '@SettingCall': use '@SettingCall' for Setting-backed settings and '@SettingEntry' for manually described actions"
 		)
 
 		map.put(

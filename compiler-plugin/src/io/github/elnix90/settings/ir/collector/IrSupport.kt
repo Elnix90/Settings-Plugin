@@ -1,7 +1,7 @@
 package io.github.elnix90.settings.ir.collector
 
 import io.github.elnix90.settings.util.ClassIds.kotlinListClassId
-import io.github.elnix90.settings.util.ClassIds.settingObjectClassId
+import io.github.elnix90.settings.util.ClassIds.settingClassId
 import io.github.elnix90.settings.util.ClassIds.settingUsageClassId
 import org.jetbrains.kotlin.backend.common.extensions.IrPluginContext
 import org.jetbrains.kotlin.ir.IrElement
@@ -80,10 +80,10 @@ internal fun IrType.isSettingUsageList(): Boolean {
 	return elementClassifier.owner.classId == settingUsageClassId
 }
 
-/** True when the parameter is typed `SettingObject<*, *>`, as enforced by the `@SettingCall` checker. */
-internal fun IrValueParameter.isSettingObjectParameter(): Boolean {
+/** True when the parameter is typed `Setting<*>`, as enforced by the `@SettingCall` checker. */
+internal fun IrValueParameter.isSettingParameter(): Boolean {
 	val classifier = (type as? IrSimpleType)?.classifier as? IrClassSymbol ?: return false
-	return classifier.owner.classId == settingObjectClassId
+	return classifier.owner.classId == settingClassId
 }
 
 /** True when the expression reads locals it could not capture at module level. */

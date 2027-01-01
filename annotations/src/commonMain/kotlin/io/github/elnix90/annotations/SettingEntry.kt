@@ -2,9 +2,9 @@ package io.github.elnix90.annotations
 
 /**
  * Marks a composable function as a **standalone searchable setting entry** whose metadata is
- * provided by ordinary parameters, instead of being described by a `SettingObject`.
+ * provided by ordinary parameters, instead of being described by a `Setting`.
  *
- * Use this for actions that are not backed by a `SettingObject` - e.g. a "Set wallpaper" button -
+ * Use this for actions that are not backed by a `Setting` - e.g. a "Set wallpaper" button -
  * but that should still show up in the settings search. The plugin records one
  * `SettingUsage.Entry` entry per call site of the annotated function, carrying the resource ids
  * read from its metadata parameters and the screen it is rendered on. At runtime those entries
@@ -39,7 +39,7 @@ package io.github.elnix90.annotations
  * This is silent by design - a valid annotation never fails the build.
  *
  * Do not combine it with `@SettingCall` on the same function: `@SettingCall` describes
- * `SettingObject`-based wrappers, while this annotation describes manually described entries.
+ * `Setting`-based wrappers, while this annotation describes manually described entries.
  *
  * Like `@SettingCall`, this annotation alone does not inject any UI. The `:ui` module ships
  * `SettingAction`, a ready-made `@SettingEntry` wrapper, so app code normally annotates nothing;

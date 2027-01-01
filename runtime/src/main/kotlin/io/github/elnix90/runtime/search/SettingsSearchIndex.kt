@@ -1,7 +1,7 @@
 package io.github.elnix90.runtime.search
 
 import android.content.Context
-import io.github.elnix90.core.objects.SettingObject
+import io.github.elnix90.core.settings.Setting
 
 /**
  * Runtime index over every settings usage discovered by the compiler plugin.
@@ -160,7 +160,7 @@ public class SettingsSearchIndex(
 	 */
 	private fun resolveTitle(
 		ctx: Context,
-		setting: SettingObject<*, *>
+		setting: Setting<*>
 	): String? {
 		val titleResource = setting.title
 		if (titleResource != null) {

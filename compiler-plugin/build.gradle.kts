@@ -24,19 +24,19 @@ sourceSets {
 	}
 }
 
-val annotationsRuntimeClasspath by configurations.dependencyScope("annotationsRuntimeClasspath") {
+val annotationsRuntimeClasspath = configurations.dependencyScope("annotationsRuntimeClasspath") {
 	isTransitive = false
-}
-val annotationsJvmRuntimeClasspath by configurations.resolvable("annotationsJvmRuntimeClasspath") {
+	}.get()
+configurations.resolvable("annotationsJvmRuntimeClasspath") {
 	extendsFrom(annotationsRuntimeClasspath)
-}
-val annotationsJsRuntimeClasspath by configurations.resolvable("annotationsJsRuntimeClasspath") {
+	}.get()
+configurations.resolvable("annotationsJsRuntimeClasspath") {
 	extendsFrom(annotationsRuntimeClasspath)
 	attributes {
 		attribute(Usage.USAGE_ATTRIBUTE, objects.named(KotlinUsages.KOTLIN_RUNTIME))
 		attribute(KotlinPlatformType.attribute, KotlinPlatformType.js)
 	}
-}
+}.get()
 
 dependencies {
 	compileOnly(libs.kotlin.compiler)
@@ -65,7 +65,6 @@ kotlin {
 	compilerOptions {
 		optIn.add("org.jetbrains.kotlin.compiler.plugin.ExperimentalCompilerApi")
 		optIn.add("org.jetbrains.kotlin.ir.symbols.UnsafeDuringIrConstructionAPI")
-		freeCompilerArgs.add("-Xcontext-parameters")
 	}
 	explicitApi()
 }

@@ -2,7 +2,7 @@ package io.github.elnix90.settings.ir.collector
 
 import io.github.elnix90.settings.PluginDebug
 import io.github.elnix90.settings.util.ClassIds.allSettingUsagesAnnotationClassId
-import io.github.elnix90.settings.util.ClassIds.settingObjectClassId
+import io.github.elnix90.settings.util.ClassIds.settingClassId
 import io.github.elnix90.settings.util.ClassIds.settingUsageClassId
 import io.github.elnix90.settings.util.ClassIds.settingUsageObjectClassId
 import io.github.elnix90.settings.util.ClassIds.settingUsageOtherClassId
@@ -73,14 +73,14 @@ internal class SettingUsageCollector(
 
 		// Without the runtime search types on the classpath nothing can be
 		// generated; degrade to the declared emptyList() instead of crashing.
-		val settingObjectClass =
-			ctx.finderForBuiltins().findClass(settingObjectClassId)
+		val settingClass =
+			ctx.finderForBuiltins().findClass(settingClassId)
 				?: return
 
 		ctx.finderForBuiltins().findClass(settingUsageObjectClassId) ?: return
 
 		// An older runtime without SettingUsage.Entry still indexes
-		// SettingObject-backed usages; manual entries are dropped instead.
+		// Setting-backed usages; manual entries are dropped instead.
 		val settingUsageOtherClass = ctx.finderForBuiltins().findClass(settingUsageOtherClassId)
 
 		val usageType =
@@ -110,7 +110,7 @@ internal class SettingUsageCollector(
 						staticConstructor = staticConstructor,
 						entryConstructor = entryConstructor,
 						usageType = usageType,
-						settingObjectClass = settingObjectClass,
+						settingClass = settingClass,
 						parent = parent
 					)
 				}
